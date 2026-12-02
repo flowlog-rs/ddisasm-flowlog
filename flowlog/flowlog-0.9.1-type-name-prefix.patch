@@ -1,0 +1,17 @@
+diff --git a/flowlog-parser/src/grammar.pest b/flowlog-parser/src/grammar.pest
+index 5a4d686..badc6a8 100644
+--- a/flowlog-parser/src/grammar.pest
++++ b/flowlog-parser/src/grammar.pest
+@@ -85,10 +85,10 @@ tuple_field = { attribute_name ~ ":" ~ type_ref }
+ alias_name = @{ identifier ~ ("." ~ identifier)* }
+ 
+ // Data type specification
+-data_type = { integer8_type | integer16_type | integer32_type | integer64_type
++data_type = ${ (integer8_type | integer16_type | integer32_type | integer64_type
+             | uinteger8_type | uinteger16_type | uinteger32_type | uinteger64_type
+             | float32_type | float64_type
+-            | string_type | bool_type }
++            | string_type | bool_type) ~ word_boundary }
+ 
+ // 8-bit signed integer data type
+ integer8_type = { "int8" }
